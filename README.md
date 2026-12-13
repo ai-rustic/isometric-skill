@@ -14,6 +14,7 @@ The laptop, database and cloud below were drawn by a **fresh agent session that 
 
 | Skill | What it does | Needs |
 |---|---|---|
+| [`isometric-diagram`](skills/isometric-diagram/SKILL.md) | Composes cloud architectures (AWS, Azure, Google Cloud), microservices topologies, and embedded hardware wiring diagrams (ESP32, Arduino, Raspberry Pi, sensors, breadboards) from the 960+ ready-made assets in [`@ai-rustic/isometric-kit`](https://www.npmjs.com/package/@ai-rustic/isometric-kit) via MCP, CLI, or tree-shakeable JS/TS layout helpers, with built-in layout & electrical validation. | Node 18+ |
 | [`isometric-asset`](skills/isometric-asset/SKILL.md) | The process for drawing a new object: a style guide with exact numbers, the drawing primitives (projection, rounded box, cylinder, prism, face details, depth order, themes), a six-step workflow, worked examples, a template, and a render script that exports `*.light.svg`, `*.dark.svg` and a comparison sheet. | Node 18+ |
 | [`isometric-scene`](skills/isometric-scene/SKILL.md) | Composes new and built-in assets into a 2-6 step explainer scene: one self-contained HTML page (works offline from disk) with Back/Next, step dots, arrow keys, captions and motion that stops under `prefers-reduced-motion`. Also writes one SVG per step and theme. | Node 18+ |
 | [`isometric-verify`](skills/isometric-verify/SKILL.md) | The check in the fix-and-repeat loop: opens the output in headless Chrome in light and dark and runs a style checklist (palette colours, ink outlines, ground shadows, 30° projection, drawing inside its box) plus console errors, cut-off drawings, label overflow, occlusion, step navigation and reduced motion. Saves a screenshot of every state. | Node 22+, Chrome or Chromium |
@@ -22,12 +23,14 @@ Each skill folder is self-contained: it carries its own copy of the drawing libr
 
 ## Install
 
-### As a Claude Code plugin
+### As a Claude Code plugin (includes Skills + MCP server)
 
 ```text
 /plugin marketplace add ai-rustic/isometric-skills
 /plugin install isometric-skills@isometric-skills
 ```
+
+Installing the plugin also registers the bundled [`.mcp.json`](.mcp.json) MCP server (`npx -y @ai-rustic/isometric-kit mcp`), giving Claude Code direct structured tools (`search_assets`, `inspect_asset`, `validate_scene`, `render_scene`, `get_scene_schema`) alongside all four skills.
 
 ### With one command, for any of these agents
 
@@ -81,6 +84,8 @@ Why three skills: drawing and composing are different requests with different tr
 
 ## Example prompts
 
+- "Draw an AWS serverless architecture (Client → API Gateway → Lambda → DynamoDB) using `@ai-rustic/isometric-kit`, validate the layout, and export light and dark SVGs."
+- "Wire an ESP32 to an HC-SR04 ultrasonic sensor using `@ai-rustic/isometric-kit`, check electrical connections, and export the schematic SVG."
 - "Draw an isometric laptop, a Wi-Fi router and a phone in the same style. Show them next to the existing assets in light and dark."
 - "Draw an isometric database server and a vault with a padlock on a pedestal. Give me light and dark SVGs."
 - "Make an isometric step-by-step scene that explains how a password reset email works, 4 steps, with Back/Next buttons. Check it in the browser and show me the screenshots."

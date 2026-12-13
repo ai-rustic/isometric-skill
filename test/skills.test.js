@@ -5,7 +5,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { diffCopies } from "../tools/sync-lib.mjs";
 import { findChrome } from "../skills/isometric-verify/scripts/cdp.mjs";
 
@@ -27,7 +27,7 @@ test("every skill carries an up-to-date copy of lib/ and the shared files", asyn
 
 test("every SKILL.md has a name matching its folder and a description", () => {
   for (const name of readdirSync(join(ROOT, "skills"))) {
-    const md = readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8");
+    const md = readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8").replaceAll("\r\n", "\n");
     const fm = md.match(/^---\n([\s\S]*?)\n---\n/);
     assert.ok(fm, `${name}: frontmatter`);
     assert.match(fm[1], new RegExp(`^name: ${name}$`, "m"));
@@ -140,7 +140,7 @@ test("verify.mjs reports console errors on a page", { skip: browserSkip, timeout
   const dir = tmp();
   try {
     const page = join(dir, "err.html");
-    const svg = execFileSync(process.execPath, ["--input-type=module", "-e", `import * as k from ${JSON.stringify(join(ROOT, "lib/index.js"))}; process.stdout.write(k.toSVG(k.block()))`], { encoding: "utf8" });
+    const svg = execFileSync(process.execPath, ["--input-type=module", "-e", `import * as k from ${JSON.stringify(pathToFileURL(join(ROOT, "lib/index.js")).href)}; process.stdout.write(k.toSVG(k.block()))`], { encoding: "utf8" });
     writeFileSync(page, `<!doctype html><meta charset="utf-8"><body>${svg}<script>console.error("boom")</script></body>`);
     const r = run(VERIFY, [page, "--out", join(dir, "shots")]);
     assert.equal(r.status, 1);

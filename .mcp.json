@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "isometric-kit": {
+      "command": "npx",
+      "args": ["-y", "@ai-rustic/isometric-kit", "mcp"]
+    }
+  }
+}
