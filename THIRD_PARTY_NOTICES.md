@@ -1,6 +1,6 @@
 # Third-party notices
 
-isometric-skills learned techniques from the open-source projects below. Their original licence notices are kept unchanged.
+isometric-skill learned techniques from the open-source projects below. Their original licence notices are kept unchanged.
 
 ## hairline — Lucas Marques (MIT)
 

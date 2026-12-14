@@ -1,4 +1,4 @@
-# Luồng chức năng — isometric-skills
+# Luồng chức năng — isometric-skill
 
 > Cập nhật: 08/12/2026
 

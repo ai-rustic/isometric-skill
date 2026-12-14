@@ -1,4 +1,4 @@
-# isometric-skills
+# isometric-skill
 
 Agent Skills that teach a coding agent **how to draw new isometric objects** in one consistent explainer style: rounded solids with thin dark outlines, pastel colours by role, soft ground shadows, cream paper, and a matching dark theme. Ask for "a laptop", "a database", "a cloud", "a router" — the agent breaks the object into simple solids, sizes and colours it from a written style guide, draws it with a small dependency-free library, checks it in headless Chrome, and fixes it until it matches the family.
 
@@ -26,8 +26,8 @@ Each skill folder is self-contained: it carries its own copy of the drawing libr
 ### As a Claude Code plugin (includes Skills + MCP server)
 
 ```text
-/plugin marketplace add ai-rustic/isometric-skills
-/plugin install isometric-skills@isometric-skills
+/plugin marketplace add ai-rustic/isometric-skill
+/plugin install isometric-skill@isometric-skill
 ```
 
 Installing the plugin also registers the bundled [`.mcp.json`](.mcp.json) MCP server (`npx -y @ai-rustic/isometric-kit mcp`), giving Claude Code direct structured tools (`search_assets`, `inspect_asset`, `validate_scene`, `render_scene`, `get_scene_schema`) alongside all four skills.
@@ -38,14 +38,14 @@ Run the command for your agent in your project folder. It installs all three ski
 
 | Agent | Command |
 |---|---|
-| Claude Code | `npx skills add ai-rustic/isometric-skills --skill "*" -a claude-code` |
-| Codex | `npx skills add ai-rustic/isometric-skills --skill "*" -a codex` |
-| Cursor | `npx skills add ai-rustic/isometric-skills --skill "*" -a cursor` |
-| GitHub Copilot | `npx skills add ai-rustic/isometric-skills --skill "*" -a github-copilot` |
-| Antigravity | `npx skills add ai-rustic/isometric-skills --skill "*" -a antigravity` |
-| Antigravity CLI | `npx skills add ai-rustic/isometric-skills --skill "*" -a antigravity-cli` |
-| OpenCode | `npx skills add ai-rustic/isometric-skills --skill "*" -a opencode` |
-| Gemini CLI | `npx skills add ai-rustic/isometric-skills --skill "*" -a gemini-cli` |
+| Claude Code | `npx skills add ai-rustic/isometric-skill --skill "*" -a claude-code` |
+| Codex | `npx skills add ai-rustic/isometric-skill --skill "*" -a codex` |
+| Cursor | `npx skills add ai-rustic/isometric-skill --skill "*" -a cursor` |
+| GitHub Copilot | `npx skills add ai-rustic/isometric-skill --skill "*" -a github-copilot` |
+| Antigravity | `npx skills add ai-rustic/isometric-skill --skill "*" -a antigravity` |
+| Antigravity CLI | `npx skills add ai-rustic/isometric-skill --skill "*" -a antigravity-cli` |
+| OpenCode | `npx skills add ai-rustic/isometric-skill --skill "*" -a opencode` |
+| Gemini CLI | `npx skills add ai-rustic/isometric-skill --skill "*" -a gemini-cli` |
 
 - **Several agents, or one not listed:** leave out `-a` and the installer asks which agents to install for.
 - **All your projects:** add `-g`.
@@ -53,7 +53,7 @@ Run the command for your agent in your project folder. It installs all three ski
 - **Third-party tool:** the installer is [`skills`](https://github.com/vercel-labs/skills) by Vercel Labs, not part of this repository. It collects anonymous usage data. To turn that off, put `DISABLE_TELEMETRY=1` before the command (macOS, Linux):
 
 ```bash
-DISABLE_TELEMETRY=1 npx skills add ai-rustic/isometric-skills --skill "*"
+DISABLE_TELEMETRY=1 npx skills add ai-rustic/isometric-skill --skill "*"
 ```
 
 ### By hand (Claude Code or any agent that reads Agent Skills)
@@ -67,15 +67,15 @@ Clone the repository, then copy the three skill folders to the place your agent 
 | Antigravity, Antigravity CLI | `<project>/.agents/skills/` | `~/.gemini/config/skills/` |
 
 ```bash
-git clone https://github.com/ai-rustic/isometric-skills.git
+git clone https://github.com/ai-rustic/isometric-skill.git
 
 # Claude Code, all your projects
 mkdir -p ~/.claude/skills
-cp -r isometric-skills/skills/isometric-* ~/.claude/skills/
+cp -r isometric-skill/skills/isometric-* ~/.claude/skills/
 
 # Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, all your projects
 mkdir -p ~/.agents/skills
-cp -r isometric-skills/skills/isometric-* ~/.agents/skills/
+cp -r isometric-skill/skills/isometric-* ~/.agents/skills/
 ```
 
 For another agent, copy the folders to the place where it looks for `SKILL.md` files.
