@@ -1,12 +1,12 @@
 {
-  "name": "isometric-skills",
+  "name": "isometric-skill",
   "owner": { "name": "ai-rustic", "url": "https://github.com/ai-rustic" },
   "metadata": {
     "description": "Isometric SVG assets and step scenes for visual explainers."
   },
   "plugins": [
     {
-      "name": "isometric-skills",
+      "name": "isometric-skill",
       "source": "./",
       "description": "Compose isometric architecture and hardware diagrams from 960+ @ai-rustic/isometric-kit assets (with bundled MCP server), draw new custom assets, build step-by-step scenes, and check them in headless Chrome.",
       "version": "0.2.0",
